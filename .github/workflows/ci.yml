@@ -1,0 +1,19 @@
+name: CI (offline)
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile check
+        run: python -m py_compile skills/muse-xkit/scripts/xkit.py skills/muse-cnkit/scripts/cnkit.py scripts/install.py
+      - name: Offline unit + security tests
+        run: python -m unittest discover -s tests -v
+      - name: Capabilities smoke (no network)
+        run: python skills/muse-cnkit/scripts/cnkit.py capabilities

@@ -1,0 +1,16 @@
+name: Online platform tests (manual)
+on: workflow_dispatch
+jobs:
+  online:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: cnkit self-test (real platforms; overseas egress expectations)
+        run: bash skills/muse-cnkit/scripts/selftest.sh
+        continue-on-error: true
+      - name: xkit status (channel health)
+        run: python skills/muse-xkit/scripts/xkit.py status
+        continue-on-error: true
