@@ -1,0 +1,19 @@
+Agent-WebKit third-party notices
+================================
+
+skills/muse-xkit/ is derived from Jonnyhlkw/muse-xkit
+(https://github.com/Jonnyhlkw/muse-xkit), MIT License,
+Copyright (c) 2026 Jonnyhlkw. Its license text is preserved verbatim
+in skills/muse-xkit/LICENSE and applies to that directory.
+
+skills/muse-cnkit/ is original work (MIT, see skills/muse-cnkit/LICENSE).
+Design references only, no code vendored:
+  - Githun1314/agent-wechat-reader (MIT)
+  - hztBUAA/all-in-obs (MIT)
+  - Jiaranbb/xhs-reader (CC BY-NC 4.0) - field mapping reimplemented
+
+Optional runtime dependency (not bundled):
+  - lyf9528/douyin-dl (Douyin channel; install separately)
+
+Public channels used at runtime (not bundled): FxEmbed, public Nitter
+instances, and the platforms' own public web endpoints.
