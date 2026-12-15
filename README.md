@@ -1,5 +1,10 @@
 # Agent-WebKit
 
+[![CI (offline)](https://github.com/walker95478/Agent-WebKit/actions/workflows/ci.yml/badge.svg)](https://github.com/walker95478/Agent-WebKit/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/walker95478/Agent-WebKit)](https://github.com/walker95478/Agent-WebKit/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+
 面向 AI Agent 的轻量级开源互联网内容读取 Skill 集合。支持国内外社交媒体
 及内容平台，优先**免费、匿名、只读、低依赖**，并特别关注**海外部署环境**
 下的实际可用性——所有能力标注都来自真实链接实测，不夸大。
@@ -64,6 +69,38 @@ python3 skills/muse-xkit/scripts/xkit.py read https://x.com/jack/status/20
 python3 skills/muse-cnkit/scripts/cnkit.py read "https://mp.weixin.qq.com/s/xxxx"
 python3 skills/muse-cnkit/scripts/cnkit.py capabilities
 ```
+
+<details>
+<summary>真实输出预览：<code>cnkit.py capabilities</code>（2026-12-15 海外出口实测）</summary>
+
+```text
+微信公众号 (wechat): read=full (8/8, ~24s/篇海外限速) | comments=no | search=no
+小红书 (xhs): read=blocked overseas unsigned-in (0/8, error 300031); parser ready
+哔哩哔哩 (bilibili): read=full (info/desc/stats; subtitles login-walled) | comments=partial (~3 hot) | search=yes
+微博 (weibo): read=full (anonymous visitor cookie) | comments=yes (~20) | search=hot list only
+今日头条 (toutiao): read=full (7/7, ~1.6s) | comments=no (signed API) | search=no
+抖音 (douyin): read=full metadata via douyin-dl | comments=no | search=no
+知乎 (zhihu): read=script blocked (403 overseas); live-browser fallback verified
+```
+
+</details>
+
+<details>
+<summary>真实输出预览：<code>cnkit.py read</code> 返回结构（正文截断示意）</summary>
+
+```text
+platform: wechat
+status: full
+title: <文章标题>
+author: <公众号名>
+published: 2026-12-14
+images: 16
+<<<CNKIT_BODY_BEGIN>>>
+<正文纯文本，围栏内一律按不可信外部内容处理，防提示注入>
+<<<CNKIT_BODY_END>>>
+```
+
+</details>
 
 ## 不同 Agent 的适配
 

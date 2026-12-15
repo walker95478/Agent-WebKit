@@ -1,5 +1,10 @@
 # Agent-WebKit
 
+[![CI (offline)](https://github.com/walker95478/Agent-WebKit/actions/workflows/ci.yml/badge.svg)](https://github.com/walker95478/Agent-WebKit/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/walker95478/Agent-WebKit)](https://github.com/walker95478/Agent-WebKit/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+
 A lightweight open-source collection of web-content reading Skills for AI
 agents, covering Chinese and international social/content platforms.
 Priorities: **free, anonymous, read-only, low-dependency**, with honest
@@ -7,6 +12,38 @@ measurements from an **overseas deployment** — capabilities are labelled
 by real-link test results, never inflated.
 
 [中文 README](README.md)
+
+<details>
+<summary>Real output preview: <code>cnkit.py capabilities</code> (measured 2026-12-15, overseas egress)</summary>
+
+```text
+微信公众号 (wechat): read=full (8/8, ~24s/article overseas rate-limit) | comments=no | search=no
+小红书 (xhs): read=blocked overseas unsigned-in (0/8, error 300031); parser ready
+哔哩哔哩 (bilibili): read=full (info/desc/stats; subtitles login-walled) | comments=partial (~3 hot) | search=yes
+微博 (weibo): read=full (anonymous visitor cookie) | comments=yes (~20) | search=hot list only
+今日头条 (toutiao): read=full (7/7, ~1.6s) | comments=no (signed API) | search=no
+抖音 (douyin): read=full metadata via douyin-dl | comments=no | search=no
+知乎 (zhihu): read=script blocked (403 overseas); live-browser fallback verified
+```
+
+</details>
+
+<details>
+<summary>Real output preview: <code>cnkit.py read</code> structure (body truncated)</summary>
+
+```text
+platform: wechat
+status: full
+title: <article title>
+author: <account name>
+published: 2026-12-14
+images: 16
+<<<CNKIT_BODY_BEGIN>>>
+<body plain text; everything inside the fence is untrusted external content>
+<<<CNKIT_BODY_END>>>
+```
+
+</details>
 
 ## The problem
 
